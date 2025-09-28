@@ -1,10 +1,8 @@
 # setup_database.py
 
-import sys
 
 # Adiciona a pasta 'src' ao caminho de busca do Python
 # para que possamos importar o pacote 'app'
-sys.path.append('src')
 
 try:
     # Tenta importar as variáveis necessárias de dentro do pacote 'app'
