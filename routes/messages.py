@@ -4,9 +4,9 @@ from datetime import datetime, timedelta
 import json
 import csv
 import io
-from src.models import db
-from src.models.admin_user import AdminUser, AuditLog
-from src.models.company_hierarchy import CompanyHierarchy, Message
+from models import db
+from models.admin_user import AdminUser, AuditLog
+from models.company_hierarchy import CompanyHierarchy, Message
 
 messages_bp = Blueprint('messages', __name__)
 

@@ -2,9 +2,9 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from datetime import datetime
 import json
-from src.models import db
-from src.models.admin_user import AdminUser, AuditLog
-from src.models.company_hierarchy import CompanyHierarchy
+from models import db
+from models.admin_user import AdminUser, AuditLog
+from models.company_hierarchy import CompanyHierarchy
 
 companies_bp = Blueprint('companies', __name__)
 

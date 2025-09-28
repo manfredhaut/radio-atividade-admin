@@ -2,8 +2,8 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity, get_jwt
 from datetime import datetime, timedelta
 import json
-from src.models import db
-from src.models.admin_user import AdminUser, AdminSession, AuditLog
+from models import db
+from models.admin_user import AdminUser, AdminSession, AuditLog
 
 auth_bp = Blueprint('auth', __name__)
 

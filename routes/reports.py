@@ -2,9 +2,9 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from datetime import datetime, timedelta
 from sqlalchemy import func, extract
-from src.models import db
-from src.models.admin_user import AdminUser, AuditLog
-from src.models.company_hierarchy import CompanyHierarchy, Message
+from models import db
+from models.admin_user import AdminUser, AuditLog
+from models.company_hierarchy import CompanyHierarchy, Message
 
 reports_bp = Blueprint('reports', __name__)
 
