@@ -9,17 +9,17 @@ from flask_jwt_extended import JWTManager
 from datetime import timedelta
 
 # Importar modelos
-from src.models import db
-from src.models.admin_user import AdminUser
-from src.models.company_hierarchy import CompanyHierarchy, Message
+from models import db
+from models.admin_user import AdminUser
+from models.company_hierarchy import CompanyHierarchy, Message
 
 # Importar blueprints
-from src.routes.auth import auth_bp
-from src.routes.admin_users import admin_users_bp
-from src.routes.companies import companies_bp
-from src.routes.messages import messages_bp
-from src.routes.reports import reports_bp
-from src.routes.frontend import frontend_bp
+from routes.auth import auth_bp
+from routes.admin_users import admin_users_bp
+from routes.companies import companies_bp
+from routes.messages import messages_bp
+from routes.reports import reports_bp
+from routes.frontend import frontend_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 
