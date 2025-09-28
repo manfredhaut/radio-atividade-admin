@@ -153,8 +153,8 @@ def init_database():
 # Vamos executá-la manualmente uma vez pelo Heroku CLI.
 # --------------------------------------------------------------------
 # # Inicializar banco de dados
-# with app.app_context():
-#     init_database()
+with app.app_context():
+    init_database()
 # --------------------------------------------------------------------
 
 
