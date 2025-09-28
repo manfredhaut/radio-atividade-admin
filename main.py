@@ -1,7 +1,8 @@
 import os
 import sys
 # DON'T CHANGE THIS !!!
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+# A linha abaixo foi removida pois não é mais necessária com a estrutura plana
+# sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from flask import Flask, send_from_directory
 from flask_cors import CORS
@@ -28,9 +29,18 @@ app.config['SECRET_KEY'] = 'radio-atividade-admin-secret-key-2025'
 app.config['JWT_SECRET_KEY'] = 'jwt-secret-string-radio-atividade-2025'
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=8)
 
+# ALTERAÇÃO 1: Lógica para usar o banco de dados do Heroku ou o local.
+# --------------------------------------------------------------------
 # Configuração do banco de dados
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
+DATABASE_URL = os.environ.get('DATABASE_URL')
+# Correção para compatibilidade do Heroku Postgres com SQLAlchemy
+if DATABASE_URL and DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
+# Usa a DATABASE_URL do ambiente (Heroku) se existir, senão, usa o sqlite local.
+app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL or f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+# --------------------------------------------------------------------
 
 # Inicializar extensões
 db.init_app(app)
@@ -139,9 +149,14 @@ def init_database():
         db.session.rollback()
         raise
 
-# Inicializar banco de dados
-with app.app_context():
-    init_database()
+# ALTERAÇÃO 2: A inicialização automática do banco de dados foi comentada.
+# Vamos executá-la manualmente uma vez pelo Heroku CLI.
+# --------------------------------------------------------------------
+# # Inicializar banco de dados
+# with app.app_context():
+#     init_database()
+# --------------------------------------------------------------------
+
 
 @app.route('/', defaults={'path': ''})
 @app.route('/<path:path>')
@@ -159,6 +174,8 @@ def serve(path):
         else:
             return "index.html not found", 404
 
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+# ALTERAÇÃO 3: A execução local foi comentada para produção no Heroku.
+# --------------------------------------------------------------------
+# if __name__ == '__main__':
+#     app.run(host='0.0.0.0', port=5000, debug=True)
+# --------------------------------------------------------------------
